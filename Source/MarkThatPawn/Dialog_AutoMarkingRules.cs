@@ -137,44 +137,41 @@ public class Dialog_AutoMarkingRules : Window
                 GUI.DrawTexture(enabledIconRect,
                     autoRule.Enabled ? TexButton.SpeedButtonTextures[1] : TexButton.SpeedButtonTextures[0]);
 
-                if (ruleWorkingCopy == null)
+                if (ruleWorkingCopy == null && Widgets.ButtonImageWithBG(fullButtonArea, TexButton.Info,
+                        fullButtonArea.size * MarkThatPawn.ButtonIconSizeFactor))
                 {
-                    if (Widgets.ButtonImageWithBG(fullButtonArea, TexButton.Info,
-                            fullButtonArea.size * MarkThatPawn.ButtonIconSizeFactor))
+                    var editFloatMenu = new List<FloatMenuOption>();
+                    if ((!autoRule.RequiresASpecificGame || autoRule.IsInCorrectGame) && !autoRule.ConfigError)
                     {
-                        var editFloatMenu = new List<FloatMenuOption>();
-                        if ((!autoRule.RequiresASpecificGame || autoRule.IsInCorrectGame) && !autoRule.ConfigError)
-                        {
-                            editFloatMenu.Add(new FloatMenuOption("MTP.EditAutomaticType".Translate(),
-                                () =>
-                                {
-                                    ruleWorkingCopy = autoRule.GetEditableVersion();
-                                    originalRule = autoRule;
-                                }, TexButton.OpenStatsReport, Color.white));
-                            editFloatMenu.Add(new FloatMenuOption("MTP.DuplicateRule".Translate(),
-                                () =>
-                                {
-                                    var ruleCopy = autoRule.GetCopy();
-                                    ruleCopy.RuleOrder = MarkThatPawnMod.Instance.Settings.AutoRules
-                                        .OrderByDescending(rule => rule.RuleOrder).First().RuleOrder + 1;
-                                    MarkThatPawnMod.Instance.Settings.AutoRules.Add(ruleCopy);
-                                }, copyIcon, Color.white));
-                        }
-
-                        editFloatMenu.Add(new FloatMenuOption("MTP.DeleteAutomaticType".Translate(),
+                        editFloatMenu.Add(new FloatMenuOption("MTP.EditAutomaticType".Translate(),
                             () =>
                             {
-                                Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
-                                    "MTP.DeleteAutomaticTypeConfirm".Translate(),
-                                    delegate
-                                    {
-                                        autoRule.OnDelete();
-                                        MarkThatPawnMod.Instance.Settings.AutoRules.Remove(autoRule);
-                                    }));
-                            }, TexButton.Delete, Color.white));
-
-                        Find.WindowStack.Add(new FloatMenu(editFloatMenu));
+                                ruleWorkingCopy = autoRule.GetEditableVersion();
+                                originalRule = autoRule;
+                            }, TexButton.OpenStatsReport, Color.white));
+                        editFloatMenu.Add(new FloatMenuOption("MTP.DuplicateRule".Translate(),
+                            () =>
+                            {
+                                var ruleCopy = autoRule.GetCopy();
+                                ruleCopy.RuleOrder = MarkThatPawnMod.Instance.Settings.AutoRules
+                                    .OrderByDescending(rule => rule.RuleOrder).First().RuleOrder + 1;
+                                MarkThatPawnMod.Instance.Settings.AutoRules.Add(ruleCopy);
+                            }, copyIcon, Color.white));
                     }
+
+                    editFloatMenu.Add(new FloatMenuOption("MTP.DeleteAutomaticType".Translate(),
+                        () =>
+                        {
+                            Find.WindowStack.Add(Dialog_MessageBox.CreateConfirmation(
+                                "MTP.DeleteAutomaticTypeConfirm".Translate(),
+                                delegate
+                                {
+                                    autoRule.OnDelete();
+                                    MarkThatPawnMod.Instance.Settings.AutoRules.Remove(autoRule);
+                                }));
+                        }, TexButton.Delete, Color.white));
+
+                    Find.WindowStack.Add(new FloatMenu(editFloatMenu));
                 }
 
                 infoLabel = autoRule.GetTranslatedType();
@@ -434,6 +431,10 @@ public class Dialog_AutoMarkingRules : Window
                 case MarkerRule.AutoRuleType.Guest:
                     ruleTypeList.Add(new FloatMenuOption($"MTP.AutomaticType.{ruleType}".Translate(),
                         () => MarkThatPawnMod.Instance.Settings.AutoRules.Add(new GuestMarkerRule())));
+                    break;
+                case MarkerRule.AutoRuleType.BackerName:
+                    ruleTypeList.Add(new FloatMenuOption($"MTP.AutomaticType.{ruleType}".Translate(),
+                        () => MarkThatPawnMod.Instance.Settings.AutoRules.Add(new BackerNameMarkerRule())));
                     break;
                 case MarkerRule.AutoRuleType.IdeologyIcon when ModLister.IdeologyInstalled:
                     ruleTypeList.Add(new FloatMenuOption($"MTP.AutomaticType.{ruleType}".Translate(),

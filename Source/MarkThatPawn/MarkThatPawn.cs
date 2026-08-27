@@ -18,6 +18,7 @@ public static class MarkThatPawn
     {
         Default,
         Colonist,
+        NonColonist,
         ColonistAnimal,
         Prisoner,
         Slave,
@@ -83,6 +84,8 @@ public static class MarkThatPawn
     public static readonly Material MultiIconOverlay;
     public static readonly List<ThingDef> AllMechanoids;
 
+    public static HashSet<NameTriple> AllSolidNames;
+
     static MarkThatPawn()
     {
         var harmony = new HarmonyLib.Harmony("Mlie.MarkThatPawn");
@@ -90,6 +93,7 @@ public static class MarkThatPawn
 
         AllTraits = DefDatabase<TraitDef>.AllDefsListForReading.OrderBy(def => def.label).ToList();
         AllSkills = DefDatabase<SkillDef>.AllDefsListForReading.OrderBy(def => def.label).ToList();
+        AllSolidNames = PawnNameDatabaseSolid.AllNames().ToHashSet();
         if (ModLister.BiotechInstalled)
         {
             AllValidXenotypes = DefDatabase<XenotypeDef>.AllDefsListForReading.OrderBy(def => def.label).ToList();
@@ -297,6 +301,9 @@ public static class MarkThatPawn
                     break;
                 case MarkerRule.AutoRuleType.Guest:
                     rule = new GuestMarkerRule(ruleBlob);
+                    break;
+                case MarkerRule.AutoRuleType.BackerName:
+                    rule = new BackerNameMarkerRule(ruleBlob);
                     break;
                 case MarkerRule.AutoRuleType.IdeologyIcon when ModLister.IdeologyInstalled:
                     rule = new IdeologyIconMarkerRule(ruleBlob);
@@ -528,40 +535,46 @@ public static class MarkThatPawn
                 overrideMaterials.Reverse();
             }
 
-            if (!shouldExpand && MarkThatPawnMod.Instance.Settings.RotateIcons && pawnExpandCache[thing] == 1f)
+            switch (shouldExpand)
             {
-                var tickInterval = rotationInterval;
-                if (!Find.TickManager.Paused)
+                case false when MarkThatPawnMod.Instance.Settings.RotateIcons && pawnExpandCache[thing].Equals(1f):
                 {
-                    tickInterval *= (int)Find.TickManager.TickRateMultiplier;
-                }
+                    var tickInterval = rotationInterval;
+                    if (!Find.TickManager.Paused)
+                    {
+                        tickInterval *= (int)Find.TickManager.TickRateMultiplier;
+                    }
 
-                var amountOfTickGroups = GenTicks.TicksGame / tickInterval;
-                var material = overrideMaterials[amountOfTickGroups % overrideMaterials.Count];
-                renderMarker(thing, material, drawPos, mesh);
-                if (overrideMaterials.Count <= 1)
-                {
+                    var amountOfTickGroups = GenTicks.TicksGame / tickInterval;
+                    var material = overrideMaterials[amountOfTickGroups % overrideMaterials.Count];
+                    renderMarker(thing, material, drawPos, mesh);
+                    if (overrideMaterials.Count <= 1)
+                    {
+                        return;
+                    }
+
+                    drawPos.y += 0.00001f;
+                    renderMarker(thing, MultiIconOverlay, drawPos, mesh);
+
                     return;
                 }
-
-                drawPos.y += 0.00001f;
-                renderMarker(thing, MultiIconOverlay, drawPos, mesh);
-
-                return;
-            }
-
-            if (!shouldExpand)
-            {
-                if (pawnExpandCache[thing] < 1f)
+                case false:
                 {
-                    pawnExpandCache[thing] += 0.1f;
+                    if (pawnExpandCache[thing] < 1f)
+                    {
+                        pawnExpandCache[thing] += 0.1f;
+                    }
+
+                    break;
                 }
-            }
-            else
-            {
-                if (pawnExpandCache[thing] > 0)
+                default:
                 {
-                    pawnExpandCache[thing] -= 0.1f;
+                    if (pawnExpandCache[thing] > 0)
+                    {
+                        pawnExpandCache[thing] -= 0.1f;
+                    }
+
+                    break;
                 }
             }
 
@@ -891,20 +904,15 @@ public static class MarkThatPawn
             pawnTypes.Add(PawnType.Trader);
         }
 
-
-        if (pawn.HostileTo(Faction.OfPlayer))
+        if (pawn.RaceProps?.Animal == true)
         {
-            if (pawn.RaceProps?.Animal == true)
+            if (pawn.HostileTo(Faction.OfPlayer))
             {
                 pawnTypes.Add(PawnType.EnemyAnimal);
             }
             else
             {
-                pawnTypes.Add(PawnType.Enemy);
-                if (pawn.guest?.Recruitable == false)
-                {
-                    pawnTypes.Add(PawnType.EnemyLoyal);
-                }
+                pawnTypes.Add(pawn.Faction == Faction.OfPlayer ? PawnType.ColonistAnimal : PawnType.NeutralAnimal);
             }
 
             return pawnTypes;
@@ -928,14 +936,22 @@ public static class MarkThatPawn
             return pawnTypes;
         }
 
-        if (pawn.Faction == Faction.OfPlayer && pawn.RaceProps?.Animal == true)
+
+        pawnTypes.Add(PawnType.NonColonist);
+
+        if (pawn.HostileTo(Faction.OfPlayer))
         {
-            pawnTypes.Add(PawnType.ColonistAnimal);
+            pawnTypes.Add(PawnType.Enemy);
+            if (pawn.guest?.Recruitable == false)
+            {
+                pawnTypes.Add(PawnType.EnemyLoyal);
+            }
+
             return pawnTypes;
         }
 
-        pawnTypes.Add(pawn.RaceProps?.Animal == true ? PawnType.NeutralAnimal : PawnType.Neutral);
 
+        pawnTypes.Add(PawnType.Neutral);
         return pawnTypes;
     }
 
@@ -992,7 +1008,7 @@ public static class MarkThatPawn
             return MarkThatPawnMod.Instance.Settings.ShowForColonist;
         }
 
-        if (pawnTypes.Contains(PawnType.Enemy) || pawnTypes.Contains(PawnType.Enemy))
+        if (pawnTypes.Contains(PawnType.Enemy) || pawnTypes.Contains(PawnType.EnemyAnimal))
         {
             return MarkThatPawnMod.Instance.Settings.ShowForEnemy;
         }

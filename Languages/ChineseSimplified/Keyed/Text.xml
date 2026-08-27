@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <LanguageData>
   <MTP.CurrentModVersion>当前Mod版本: {0}</MTP.CurrentModVersion>
   <MTP.DefaultMarkerSet>默认图标库: {0}</MTP.DefaultMarkerSet>
@@ -166,4 +166,6 @@
   <MTP.AutomaticType.Title>具体的皇家头衔</MTP.AutomaticType.Title>
   <MTP.SingleSelectionGizmoOnly>只显示单个选择的标记小工具</MTP.SingleSelectionGizmoOnly>
   <MTP.SingleSelectionGizmoOnlyTT>启用后，标记小工具只有在正好选择一个对象时才会显示。</MTP.SingleSelectionGizmoOnlyTT>
+  <MTP.PawnType.NonColonist>非殖民者</MTP.PawnType.NonColonist>
+  <MTP.AutomaticType.BackerName>根据赞助者名单命名的角色</MTP.AutomaticType.BackerName>
 </LanguageData>

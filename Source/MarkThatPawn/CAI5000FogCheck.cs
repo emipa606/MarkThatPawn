@@ -16,6 +16,11 @@ public static class CAI5000FogCheck
             return false;
         }
 
+        if (pawn == null)
+        {
+            return false;
+        }
+
         var cell = pawn.Position;
         return cell != IntVec3.Invalid && ((MapComponent_FogGrid)getFogGrid(map)).IsFogged(cell);
     }

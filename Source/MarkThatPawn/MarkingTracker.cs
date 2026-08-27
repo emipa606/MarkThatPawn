@@ -20,7 +20,7 @@ public class MarkingTracker(Map map) : MapComponent(map)
             return;
         }
 
-        var firstThing = PawnsToEvaluate.First();
+        var firstThing = PawnsToEvaluate[0];
         PawnsToEvaluate.Remove(firstThing);
 
         if (!MarkThatPawn.TryGetAutoMarkerForPawn(firstThing, out var result))

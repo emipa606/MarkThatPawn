@@ -206,7 +206,7 @@ public class GlobalMarkingTracker : GameComponent
             return;
         }
 
-        var thing = ThingsToEvaluate.First();
+        var thing = ThingsToEvaluate[0];
         ThingsToEvaluate.Remove(thing);
 
         if (MarkThatPawnMod.Instance.Settings.AutoRules == null || !MarkThatPawnMod.Instance.Settings.AutoRules.Any())

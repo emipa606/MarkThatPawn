@@ -125,6 +125,7 @@
   <MTP.PawnType.NeutralAnimal>Neutral animal</MTP.PawnType.NeutralAnimal>
   <MTP.PawnType.Default>Any</MTP.PawnType.Default>
   <MTP.PawnType.Trader>Neutral trader</MTP.PawnType.Trader>
+  <MTP.PawnType.NonColonist>Non-colonist</MTP.PawnType.NonColonist>
   <MTP.AutomaticType.Weapon>Equipped weapons</MTP.AutomaticType.Weapon>
   <MTP.AutomaticType.Apparel>Equipped apparel</MTP.AutomaticType.Apparel>
   <MTP.AutomaticType.WeaponType>Equipped weapon-type</MTP.AutomaticType.WeaponType>
@@ -154,6 +155,7 @@
   <MTP.AutomaticType.Title>Specific royal titles</MTP.AutomaticType.Title>
   <MTP.AutomaticType.TDFindLib>Advanced rule (TD Find Lib)</MTP.AutomaticType.TDFindLib>
   <MTP.AutomaticType.Mechanoid>Specific mechanoid</MTP.AutomaticType.Mechanoid>
+  <MTP.AutomaticType.BackerName>Pawn named from backer-list</MTP.AutomaticType.BackerName>
   <MTP.TDFindLibRuleLabel>Mark That Pawn-rule</MTP.TDFindLibRuleLabel>
   <MTP.RequiresASpecificGame>Requires an active game</MTP.RequiresASpecificGame>
   <MTP.IsInWrongGame>Created in another save</MTP.IsInWrongGame>
@@ -163,5 +165,5 @@
   <MTP.MentalState.Passive>Passive state</MTP.MentalState.Passive>
   <MTP.MentalState.Aggressive>Aggressive state</MTP.MentalState.Aggressive>
   <MTP.MalformedRule>Cannot parse rule data</MTP.MalformedRule>
-  <MTP.OverrideRule>This is an temporary-rule. It will only be shown during the time the condition for it is fulfilled.</MTP.OverrideRule>
+  <MTP.OverrideRule>This is a temporary-rule. It will only be shown during the time the condition for it is fulfilled.</MTP.OverrideRule>
 </LanguageData>

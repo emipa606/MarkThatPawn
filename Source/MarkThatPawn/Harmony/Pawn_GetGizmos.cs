@@ -9,7 +9,7 @@ namespace MarkThatPawn.Harmony;
 [HarmonyPatch]
 public static class Pawn_GetGizmos
 {
-    private static IEnumerable<MethodBase> TargetMethods()
+    public static IEnumerable<MethodBase> TargetMethods()
     {
         yield return AccessTools.Method(typeof(Pawn), nameof(Pawn.GetGizmos));
         yield return AccessTools.Method(typeof(Corpse), nameof(Corpse.GetGizmos));
@@ -26,12 +26,9 @@ public static class Pawn_GetGizmos
         var enumerable = values as Gizmo[] ?? values.ToArray();
         if (enumerable.Any())
         {
-            foreach (var gizmo in enumerable)
+            foreach (var gizmo in enumerable.Where(g => g is not null))
             {
-                if (gizmo is not null)
-                {
-                    yield return gizmo;
-                }
+                yield return gizmo;
             }
         }
 

@@ -9,7 +9,7 @@ namespace MarkThatPawn.Harmony;
 [HarmonyPatch]
 public static class OverrideTriggers
 {
-    private static IEnumerable<MethodBase> TargetMethods()
+    public static IEnumerable<MethodBase> TargetMethods()
     {
         yield return AccessTools.Method(typeof(MentalStateHandler), "ClearMentalStateDirect");
         yield return AccessTools.Method(typeof(MentalStateHandler), nameof(MentalStateHandler.TryStartMentalState));

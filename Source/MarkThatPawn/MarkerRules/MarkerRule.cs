@@ -38,7 +38,8 @@ public abstract class MarkerRule
         IdeologyIcon,
         IdeologyRole,
         TDFindLib,
-        Title
+        Title,
+        BackerName
     }
 
     public List<PawnType> ApplicablePawnTypes;

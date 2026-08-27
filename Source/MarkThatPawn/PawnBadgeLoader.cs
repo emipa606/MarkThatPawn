@@ -1,8 +1,9 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
+using System.Reflection;
 using System.Text.RegularExpressions;
 using RimWorld;
-using RR_PawnBadge;
 using Verse;
 
 namespace MarkThatPawn;
@@ -11,7 +12,20 @@ public static class PawnBadgeLoader
 {
     public static void LoadAllPawnBadges()
     {
-        var badgeDefs = DefDatabase<BadgeDef>.AllDefs.ToList();
+        var badgeDefType = GenTypes.GetTypeInAnyAssembly("RR_PawnBadge.BadgeDef");
+        if (badgeDefType == null || !typeof(Def).IsAssignableFrom(badgeDefType))
+        {
+            Log.Warning("[MarkThatPawn]: PawnBadge type RR_PawnBadge.BadgeDef was not found, skipping badge import");
+            return;
+        }
+
+        var iconField =
+            badgeDefType.GetField("icon", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+        var iconProperty =
+            badgeDefType.GetProperty("icon", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
+
+        var badgeDefs = DefDatabase<Def>.AllDefsListForReading.Where(def => badgeDefType.IsInstanceOfType(def))
+            .ToList();
         var listOfBadgeFolders = new List<string>();
 
         Log.Message(
@@ -19,7 +33,24 @@ public static class PawnBadgeLoader
 
         foreach (var badgeDef in badgeDefs)
         {
-            var iconBasePath = badgeDef.icon[..badgeDef.icon.LastIndexOf('/')];
+            var iconPath = iconField?.GetValue(badgeDef) as string ?? iconProperty?.GetValue(badgeDef, null) as string;
+            if (string.IsNullOrEmpty(iconPath))
+            {
+                continue;
+            }
+
+            if (iconPath == null)
+            {
+                continue;
+            }
+
+            var lastSlashIndex = iconPath.LastIndexOf('/');
+            if (lastSlashIndex <= 0)
+            {
+                continue;
+            }
+
+            var iconBasePath = iconPath[..lastSlashIndex];
             if (listOfBadgeFolders.Contains(iconBasePath))
             {
                 continue;
@@ -38,7 +69,8 @@ public static class PawnBadgeLoader
 
             var badgeMarkerDef = new MarkerDef
             {
-                defName = $"PawnBadge_{Regex.Replace(iconName, @"\s+", "")}",
+                defName =
+                    $"PawnBadge_{Regex.Replace(iconName, @"\s+", "", RegexOptions.IgnoreCase, TimeSpan.FromSeconds(1))}",
                 label = $"{iconName} - PawnBadge",
                 description = $"{iconName} - Generated from PawnBadge definition",
                 graphicPrefix = badgeFolder

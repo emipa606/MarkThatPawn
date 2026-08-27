@@ -13,12 +13,9 @@ public class MarkThatPawnSettings : ModSettings
     public List<MarkerRule> AutoRules = [];
     public bool ColonistDiffer;
     private string colonistMarkerSet = "WowStyle";
-    private MarkerDef colonistMarkerSetDef;
     private string defaultMarkerSet = "WowStyle";
-    private MarkerDef defaultMarkerSetDef;
     public bool EnemyDiffer;
     private string enemyMarkerSet = "WowStyle";
-    private MarkerDef enemyMarkerSetDef;
     public bool GameIsPaused;
     public float IconScalingFactor = 1f;
     public float IconSize = 0.7f;
@@ -26,12 +23,10 @@ public class MarkThatPawnSettings : ModSettings
     public bool InvertOrder;
     public bool NeutralDiffer;
     private string neutralMarkerSet = "WowStyle";
-    private MarkerDef neutralMarkerSetDef;
     public bool NormalShowAll = true;
     public bool PawnIsSelected;
     public bool PrisonerDiffer;
     private string prisonerMarkerSet = "WowStyle";
-    private MarkerDef prisonerMarkerSetDef;
     public bool PulsatingIcons;
     public bool RefreshRules = true;
     public bool RelativeIconSize;
@@ -58,80 +53,78 @@ public class MarkThatPawnSettings : ModSettings
     public bool SingleSelectionGizmoOnly = true;
     public bool SlaveDiffer;
     private string slaveMarkerSet = "WowStyle";
-    private MarkerDef slaveMarkerSetDef;
 
     public bool VehiclesDiffer;
     private string vehiclesMarkerSet = "WowStyle";
-    private MarkerDef vehiclesMarkerSetDef;
     public float XOffset;
     public float ZOffset;
 
     public MarkerDef DefaultMarkerSet
     {
-        get => genericSetGetter(ref defaultMarkerSetDef, ref defaultMarkerSet);
+        get => genericSetGetter(ref field, ref defaultMarkerSet);
         set
         {
-            defaultMarkerSetDef = value;
+            field = value;
             defaultMarkerSet = value.defName;
         }
     }
 
     public MarkerDef ColonistMarkerSet
     {
-        get => genericSetGetter(ref colonistMarkerSetDef, ref colonistMarkerSet);
+        get => genericSetGetter(ref field, ref colonistMarkerSet);
         set
         {
-            colonistMarkerSetDef = value;
+            field = value;
             colonistMarkerSet = value.defName;
         }
     }
 
     public MarkerDef PrisonerMarkerSet
     {
-        get => genericSetGetter(ref prisonerMarkerSetDef, ref prisonerMarkerSet);
+        get => genericSetGetter(ref field, ref prisonerMarkerSet);
         set
         {
-            prisonerMarkerSetDef = value;
+            field = value;
             prisonerMarkerSet = value.defName;
         }
     }
 
     public MarkerDef SlaveMarkerSet
     {
-        get => genericSetGetter(ref slaveMarkerSetDef, ref slaveMarkerSet);
+        get => genericSetGetter(ref field, ref slaveMarkerSet);
         set
         {
-            slaveMarkerSetDef = value;
+            field = value;
             slaveMarkerSet = value.defName;
         }
     }
 
     public MarkerDef EnemyMarkerSet
     {
-        get => genericSetGetter(ref enemyMarkerSetDef, ref enemyMarkerSet);
+        get => genericSetGetter(ref field, ref enemyMarkerSet);
         set
         {
-            enemyMarkerSetDef = value;
+            field = value;
             enemyMarkerSet = value.defName;
         }
     }
 
     public MarkerDef NeutralMarkerSet
     {
-        get => genericSetGetter(ref neutralMarkerSetDef, ref neutralMarkerSet);
+        get => genericSetGetter(ref field, ref neutralMarkerSet);
         set
         {
-            neutralMarkerSetDef = value;
+            field = value;
             neutralMarkerSet = value.defName;
         }
     }
 
     public MarkerDef VehiclesMarkerSet
     {
-        get => genericSetGetter(ref vehiclesMarkerSetDef, ref vehiclesMarkerSet);
+        get => genericSetGetter(ref field, ref vehiclesMarkerSet);
         set
         {
-            vehiclesMarkerSetDef = value;
+            field = value;
             vehiclesMarkerSet = value.defName;
         }
     }

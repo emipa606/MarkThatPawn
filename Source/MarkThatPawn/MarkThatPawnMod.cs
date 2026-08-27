@@ -17,8 +17,6 @@ public class MarkThatPawnMod : Mod
 
     private static string currentVersion;
 
-    //private static Vector2 optionsScrollPosition;
-
     /// <summary>
     ///     Constructor
     /// </summary>
@@ -63,13 +61,13 @@ public class MarkThatPawnMod : Mod
     ///     The settings-window
     ///     For more info: https://rimworldwiki.com/wiki/Modding_Tutorials/ModSettings
     /// </summary>
-    /// <param name="rect"></param>
-    public override void DoSettingsWindowContents(Rect rect)
+    /// <param name="inRect"></param>
+    public override void DoSettingsWindowContents(Rect inRect)
     {
         var listingStandard = new Listing_Standard();
 
-        listingStandard.Begin(rect);
-        listingStandard.ColumnWidth = rect.width * 0.48f;
+        listingStandard.Begin(inRect);
+        listingStandard.ColumnWidth = inRect.width * 0.48f;
         listingStandard.Gap();
         listingStandard.CheckboxLabeled("MTP.RefreshRules".Translate(), ref Settings.RefreshRules,
             "MTP.RefreshRulesTT".Translate());
@@ -173,13 +171,10 @@ public class MarkThatPawnMod : Mod
             selectorRect = listingStandard.GetRect(SelectorHeight);
             Widgets.CheckboxLabeled(selectorRect.LeftHalf().TopHalf(),
                 "MTP.ColonistDiffer".Translate(Settings.ColonistMarkerSet.LabelCap), ref Settings.ColonistDiffer);
-            if (Settings.ColonistDiffer)
+            if (Settings.ColonistDiffer && markerSelector(selectorRect.RightHalf(), Settings.ColonistMarkerSet))
             {
-                if (markerSelector(selectorRect.RightHalf(), Settings.ColonistMarkerSet))
-                {
-                    Find.WindowStack.Add(
-                        new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Colonist)));
-                }
+                Find.WindowStack.Add(
+                    new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Colonist)));
             }
         }
 
@@ -190,13 +185,10 @@ public class MarkThatPawnMod : Mod
             selectorRect = listingStandard.GetRect(SelectorHeight);
             Widgets.CheckboxLabeled(selectorRect.LeftHalf().TopHalf(),
                 "MTP.PrisonerDiffer".Translate(Settings.PrisonerMarkerSet.LabelCap), ref Settings.PrisonerDiffer);
-            if (Settings.PrisonerDiffer)
+            if (Settings.PrisonerDiffer && markerSelector(selectorRect.RightHalf(), Settings.PrisonerMarkerSet))
             {
-                if (markerSelector(selectorRect.RightHalf(), Settings.PrisonerMarkerSet))
-                {
-                    Find.WindowStack.Add(
-                        new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Prisoner)));
-                }
+                Find.WindowStack.Add(
+                    new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Prisoner)));
             }
         }
 
@@ -209,13 +201,10 @@ public class MarkThatPawnMod : Mod
                 selectorRect = listingStandard.GetRect(SelectorHeight);
                 Widgets.CheckboxLabeled(selectorRect.LeftHalf().TopHalf(),
                     "MTP.SlaveDiffer".Translate(Settings.SlaveMarkerSet.LabelCap), ref Settings.SlaveDiffer);
-                if (Settings.SlaveDiffer)
+                if (Settings.SlaveDiffer && markerSelector(selectorRect.RightHalf(), Settings.SlaveMarkerSet))
                 {
-                    if (markerSelector(selectorRect.RightHalf(), Settings.SlaveMarkerSet))
-                    {
-                        Find.WindowStack.Add(
-                            new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Slave)));
-                    }
+                    Find.WindowStack.Add(
+                        new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Slave)));
                 }
             }
         }
@@ -227,13 +216,10 @@ public class MarkThatPawnMod : Mod
             selectorRect = listingStandard.GetRect(SelectorHeight);
             Widgets.CheckboxLabeled(selectorRect.LeftHalf().TopHalf(),
                 "MTP.EnemyDiffer".Translate(Settings.EnemyMarkerSet.LabelCap), ref Settings.EnemyDiffer);
-            if (Settings.EnemyDiffer)
+            if (Settings.EnemyDiffer && markerSelector(selectorRect.RightHalf(), Settings.EnemyMarkerSet))
             {
-                if (markerSelector(selectorRect.RightHalf(), Settings.EnemyMarkerSet))
-                {
-                    Find.WindowStack.Add(
-                        new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Enemy)));
-                }
+                Find.WindowStack.Add(
+                    new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Enemy)));
             }
         }
 
@@ -244,13 +230,10 @@ public class MarkThatPawnMod : Mod
             selectorRect = listingStandard.GetRect(SelectorHeight);
             Widgets.CheckboxLabeled(selectorRect.LeftHalf().TopHalf(),
                 "MTP.NeutralDiffer".Translate(Settings.NeutralMarkerSet.LabelCap), ref Settings.NeutralDiffer);
-            if (Settings.NeutralDiffer)
+            if (Settings.NeutralDiffer && markerSelector(selectorRect.RightHalf(), Settings.NeutralMarkerSet))
             {
-                if (markerSelector(selectorRect.RightHalf(), Settings.NeutralMarkerSet))
-                {
-                    Find.WindowStack.Add(
-                        new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Neutral)));
-                }
+                Find.WindowStack.Add(
+                    new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Neutral)));
             }
         }
 
@@ -263,13 +246,10 @@ public class MarkThatPawnMod : Mod
                 selectorRect = listingStandard.GetRect(SelectorHeight);
                 Widgets.CheckboxLabeled(selectorRect.LeftHalf().TopHalf(),
                     "MTP.VehiclesDiffer".Translate(Settings.VehiclesMarkerSet.LabelCap), ref Settings.VehiclesDiffer);
-                if (Settings.VehiclesDiffer)
+                if (Settings.VehiclesDiffer && markerSelector(selectorRect.RightHalf(), Settings.VehiclesMarkerSet))
                 {
-                    if (markerSelector(selectorRect.RightHalf(), Settings.VehiclesMarkerSet))
-                    {
-                        Find.WindowStack.Add(
-                            new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Vehicle)));
-                    }
+                    Find.WindowStack.Add(
+                        new FloatMenu(MarkThatPawn.GetMarkingSetOptions(MarkThatPawn.PawnType.Vehicle)));
                 }
             }
         }
