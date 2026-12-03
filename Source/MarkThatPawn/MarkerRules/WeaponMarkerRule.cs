@@ -104,7 +104,7 @@ public class WeaponMarkerRule : MarkerRule
         var weaponImageRect = rect.RightPartPixels(rect.height).ContractedBy(1f);
         TooltipHandler.TipRegion(weaponImageRect,
             string.Join("\n", weaponThingDefs.Select(thingDef => thingDef.LabelCap).ToArray()));
-        GUI.DrawTexture(weaponImageRect, Widgets.GetIconFor(weaponThingDefs.First()));
+        GUI.DrawTexture(weaponImageRect, Widgets.GetIconFor(weaponThingDefs[0]));
         if (weaponThingDefs.Count > 1)
         {
             GUI.DrawTexture(weaponImageRect, MarkThatPawn.MultiIconOverlay.mainTexture);
@@ -196,7 +196,7 @@ public class WeaponMarkerRule : MarkerRule
         }
 
         var allEquippedDefs = pawn.equipment.AllEquipmentListForReading.Select(weapon => weapon.def);
-        return weaponThingDefs.All(def => allEquippedDefs.Contains(def));
+        return weaponThingDefs.All(allEquippedDefs.Contains);
     }
 
 

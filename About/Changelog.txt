@@ -1,5 +1,8 @@
 # Changelog for MarkThatPawn
 
+1.7.0 - Mod updated for 1.7 and passed autotests
+
+
 1.6.7 - Added backer name option. Added non-colonist selector
 Used DeepL to update translations for ChineseSimplified, French, German
 

@@ -321,7 +321,7 @@ public static class MarkThatPawn
                     continue;
             }
 
-            if (rule.ConfigError)
+            if (rule is { ConfigError: true })
             {
                 Log.Warning(
                     $"Failed to load a marker-rule from blob: \n{ruleBlob}\n{rule.ErrorMessage}\nDisabling the rule.");
@@ -708,35 +708,34 @@ public static class MarkThatPawn
             switch (markerString.Split(BlobSplitter)[1])
             {
                 case "FactionIcon":
-
-                    if (pawn?.Faction?.def?.FactionIcon is null)
+                    var faction = pawn?.Faction;
+                    if (faction?.def?.FactionIcon is not { } factionIcon)
                     {
                         return false;
                     }
 
-                    if (FactionMaterialCache.TryGetValue(pawn.Faction, out result))
+                    if (FactionMaterialCache.TryGetValue(faction, out result))
                     {
                         return true;
                     }
 
-                    result = MaterialPool.MatFrom(pawn.Faction.def.factionIconPath, ShaderDatabase.MetaOverlay,
-                        pawn.Faction.Color);
-                    FactionMaterialCache[pawn.Faction] = result;
+                    result = MaterialPool.MatFrom(factionIcon, ShaderDatabase.MetaOverlay, faction.Color);
+                    FactionMaterialCache[faction] = result;
                     return true;
                 case "IdeologyIcon":
-                    if (pawn?.Ideo?.Icon is null)
+                    var ideology = pawn?.Ideo;
+                    if (ideology is not { Icon: { } ideologyIcon })
                     {
                         return false;
                     }
 
-                    if (IdeoMaterialCache.TryGetValue(pawn.Ideo, out result))
+                    if (IdeoMaterialCache.TryGetValue(ideology, out result))
                     {
                         return true;
                     }
 
-                    result = MaterialPool.MatFrom(pawn.Ideo.iconDef.iconPath, ShaderDatabase.MetaOverlay,
-                        pawn.Ideo.Color);
-                    IdeoMaterialCache[pawn.Ideo] = result;
+                    result = MaterialPool.MatFrom(ideologyIcon, ShaderDatabase.MetaOverlay, ideology.Color);
+                    IdeoMaterialCache[ideology] = result;
                     return true;
             }
 
@@ -783,7 +782,7 @@ public static class MarkThatPawn
                     }
 
                     result = pawn.Faction.def.FactionIcon;
-                    break;
+                    return true;
                 case "IdeologyIcon":
                     if (pawn?.Ideo?.Icon is null)
                     {
@@ -791,7 +790,7 @@ public static class MarkThatPawn
                     }
 
                     result = pawn.Ideo.Icon;
-                    break;
+                    return true;
             }
 
             return false;

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="light dark">
+<title>Mark That Pawn analysis</title>
+</head>
+<body>
+<h1>Mark That Pawn analysis</h1>
+<h2 id="card-backed-quick-wins">Card-backed Quick Wins</h2>
+<h3 id="issue-4-markthatpawn-markthatpawn-crashes-on-shamblers-anomaly-dlc-entity">Issue 4: MarkThatPawn - MarkThatPawn crashes on Shamblers (Anomaly DLC entity)</h3>
+<p><strong>Priority:</strong> Highest<br />
+<strong>Title:</strong> MarkThatPawn crashes on Shamblers (Anomaly DLC entity)<br />
+<strong>Implementation Idea:</strong><br />
+Add a null check for Shambler entities in the Harmony patches where the crash occurs. Ensure that the patches only apply to known entity types.<br />
+<strong>Confidence:</strong> High<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/wSAxSIGP">Trello Card</a></p>
+<h2 id="semantic-summary-suggestions-no-trello-cards">Semantic-summary suggestions (no Trello cards)</h2>
+<h3 id="suggestion-1-add-automatic-marking-rules-for-broad-job-types">Suggestion 1: Add automatic marking rules for broad job types</h3>
+<p><strong>Priority:</strong> Medium<br />
+<strong>Title:</strong> Add automatic marking rules for broad job types<br />
+<strong>Implementation Idea:</strong><br />
+Extend the <code>Dialog_AutoMarkingRules</code> class to include a new rule type that allows marking pawns based on their job types. This could be done by adding a new method that checks the pawn's current job and applies the appropriate mark.<br />
+<strong>Confidence:</strong> Medium<br />
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<h3 id="suggestion-2-replace-or-add-marker-to-ui-dots-when-pawns-are-offscreen">Suggestion 2: Replace or add marker to UI dots when pawns are offscreen</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Replace or add marker to UI dots when pawns are offscreen<br />
+<strong>Implementation Idea:</strong><br />
+Modify the UI rendering code to check if a pawn is marked and either replace or add a marker to the offscreen dot representation. This would require identifying the relevant UI rendering methods and adding conditional logic to handle marked pawns.<br />
+<strong>Confidence:</strong> Low<br />
+<strong>Source:</strong> Semantic summary (no Trello card)</p>
+<h2 id="deferred-work">Deferred Work</h2>
+<h3 id="issue-2-mark-that-pawn">Issue 2: Mark That Pawn</h3>
+<p><strong>Priority:</strong> Low<br />
+<strong>Title:</strong> Allow marking enemies with at least 8 points of passion<br />
+<strong>Implementation Idea:</strong><br />
+Consider adding a new marking rule that checks for a specific attribute (in this case, passion points) and applies the mark if the condition is met. This would involve modifying the <code>Dialog_AutoMarkingRules</code> class to include this new rule type.<br />
+<strong>Confidence:</strong> Medium<br />
+<strong>Source:</strong> Trello card <a href="https://trello.com/c/1Bn1uMD4">Trello Card</a></p>
+
+</body>
+</html>

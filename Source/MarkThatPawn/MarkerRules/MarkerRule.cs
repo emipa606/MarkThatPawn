@@ -50,7 +50,6 @@ public abstract class MarkerRule
     public bool IsInCorrectGame;
     public bool IsOverride;
     public MarkerDef MarkerDef;
-    private int markerIndex;
     public PawnType PawnLimitation;
     public string RawBlob;
     public bool RequiresASpecificGame;
@@ -58,6 +57,7 @@ public abstract class MarkerRule
     protected string RuleParameters;
     protected AutoRuleType RuleType;
     public bool UsesDynamicIcons;
+    private int markerIndex;
 
     public static bool TryGetRuleTypeFromBlob(string blob, out AutoRuleType type)
     {

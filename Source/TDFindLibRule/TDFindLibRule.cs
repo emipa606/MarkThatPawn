@@ -193,9 +193,8 @@ public class TDFindLibRule : MarkerRule
         return tdSearcher.result.allThings.Contains(pawn);
     }
 
-    private class PawnToMarkEditor : SearchEditorRevertableWindow, ISearchReceiver
+    private sealed class PawnToMarkEditor : SearchEditorRevertableWindow, ISearchReceiver
     {
-        // ISearchReceiver stuff
         private static readonly string TransferTag = "TD.MTP";
 
         public PawnToMarkEditor(QuerySearch search) : base(search, TransferTag)

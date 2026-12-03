@@ -1,12 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputPath>..\..\1.5\Assemblies</OutputPath>
+    <OutputPath>..\..\1.6\Assemblies</OutputPath>
     <TargetFramework>net481</TargetFramework>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <DebugType>None</DebugType>
     <LangVersion>latest</LangVersion>
-    <FileVersion>1.5.14</FileVersion>
+    <FileVersion>1.6.7</FileVersion>
+    <AssemblyVersion>1.6</AssemblyVersion>
+    <Product>Mark That Pawn</Product>
+    <Copyright>© Mlie 2026 - MIT License</Copyright>
+    <Nullable>warnings</Nullable>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Krafs.Rimworld.Ref">
@@ -25,7 +29,7 @@
       <Private>false</Private>
     </Reference>
     <Reference Include="PawnBadge">
-      <HintPath>..\..\..\..\..\..\workshop\content\294100\2526040241\1.5\Assemblies\RR_PawnBadge-RW1.5.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\workshop\content\294100\2526040241\1.6\Assemblies\RR_PawnBadge-RW1.6.dll</HintPath>
       <CopyLocal>False</CopyLocal>
       <Private>false</Private>
     </Reference>

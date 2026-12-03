@@ -87,7 +87,7 @@ public class ApparelMarkerRule : MarkerRule
         var apparelImageRect = rect.RightPartPixels(rect.height).ContractedBy(1f);
         TooltipHandler.TipRegion(apparelImageRect,
             string.Join("\n", apparelThingDefs.Select(thingDef => thingDef.LabelCap).ToArray()));
-        GUI.DrawTexture(apparelImageRect, Widgets.GetIconFor(apparelThingDefs.First()));
+        GUI.DrawTexture(apparelImageRect, Widgets.GetIconFor(apparelThingDefs[0]));
         if (apparelThingDefs.Count > 1)
         {
             GUI.DrawTexture(apparelImageRect, MarkThatPawn.MultiIconOverlay.mainTexture);
@@ -164,7 +164,7 @@ public class ApparelMarkerRule : MarkerRule
         }
 
         var allApparel = pawn.apparel.WornApparel.Select(thing => thing.def);
-        return apparelThingDefs.All(def => allApparel.Contains(def));
+        return apparelThingDefs.All(allApparel.Contains);
     }
 
 

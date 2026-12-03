@@ -24,7 +24,7 @@ public static class PawnBadgeLoader
         var iconProperty =
             badgeDefType.GetProperty("icon", BindingFlags.Public | BindingFlags.NonPublic | BindingFlags.Instance);
 
-        var badgeDefs = DefDatabase<Def>.AllDefsListForReading.Where(def => badgeDefType.IsInstanceOfType(def))
+        var badgeDefs = DefDatabase<Def>.AllDefsListForReading.Where(badgeDefType.IsInstanceOfType)
             .ToList();
         var listOfBadgeFolders = new List<string>();
 
@@ -35,11 +35,6 @@ public static class PawnBadgeLoader
         {
             var iconPath = iconField?.GetValue(badgeDef) as string ?? iconProperty?.GetValue(badgeDef, null) as string;
             if (string.IsNullOrEmpty(iconPath))
-            {
-                continue;
-            }
-
-            if (iconPath == null)
             {
                 continue;
             }

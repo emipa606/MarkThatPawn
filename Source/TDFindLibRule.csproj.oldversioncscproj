@@ -1,12 +1,16 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
-    <OutputPath>..\..\Mods\TDFindLib\1.5\Assemblies</OutputPath>
+    <OutputPath>..\..\Mods\TDFindLib\1.6\Assemblies</OutputPath>
     <TargetFramework>net481</TargetFramework>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <AppendRuntimeIdentifierToOutputPath>false</AppendRuntimeIdentifierToOutputPath>
     <DebugType>None</DebugType>
     <LangVersion>latest</LangVersion>
-    <FileVersion>1.5.14</FileVersion>
+    <FileVersion>1.6.7</FileVersion>
+    <AssemblyVersion>1.6</AssemblyVersion>
+    <Product>Mark That Pawn</Product>
+    <Copyright>© Mlie 2026 - MIT License</Copyright>
+    <Nullable>warnings</Nullable>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Krafs.Rimworld.Ref">
@@ -15,7 +19,7 @@
       <IncludeAssets>compile; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
     </PackageReference>
     <Reference Include="TDFindLib">
-      <HintPath>..\..\..\..\..\..\workshop\content\294100\3529443295\Assemblies\TD_Find_Lib.dll</HintPath>
+      <HintPath>..\..\..\..\..\..\workshop\content\294100\3529443295\1.6\Assemblies\TD_Find_Lib.dll</HintPath>
       <CopyLocal>False</CopyLocal>
       <Private>false</Private>
     </Reference>

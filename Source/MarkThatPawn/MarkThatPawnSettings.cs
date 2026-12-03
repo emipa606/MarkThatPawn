@@ -12,21 +12,16 @@ public class MarkThatPawnSettings : ModSettings
     public List<string> AutoRuleBlobs = [];
     public List<MarkerRule> AutoRules = [];
     public bool ColonistDiffer;
-    private string colonistMarkerSet = "WowStyle";
-    private string defaultMarkerSet = "WowStyle";
     public bool EnemyDiffer;
-    private string enemyMarkerSet = "WowStyle";
     public bool GameIsPaused;
     public float IconScalingFactor = 1f;
     public float IconSize = 0.7f;
     public float IconSpacingFactor;
     public bool InvertOrder;
     public bool NeutralDiffer;
-    private string neutralMarkerSet = "WowStyle";
     public bool NormalShowAll = true;
     public bool PawnIsSelected;
     public bool PrisonerDiffer;
-    private string prisonerMarkerSet = "WowStyle";
     public bool PulsatingIcons;
     public bool RefreshRules = true;
     public bool RelativeIconSize;
@@ -52,12 +47,17 @@ public class MarkThatPawnSettings : ModSettings
     public bool ShowWhenSelected;
     public bool SingleSelectionGizmoOnly = true;
     public bool SlaveDiffer;
-    private string slaveMarkerSet = "WowStyle";
 
     public bool VehiclesDiffer;
-    private string vehiclesMarkerSet = "WowStyle";
     public float XOffset;
     public float ZOffset;
+    private string colonistMarkerSet = "WowStyle";
+    private string defaultMarkerSet = "WowStyle";
+    private string enemyMarkerSet = "WowStyle";
+    private string neutralMarkerSet = "WowStyle";
+    private string prisonerMarkerSet = "WowStyle";
+    private string slaveMarkerSet = "WowStyle";
+    private string vehiclesMarkerSet = "WowStyle";
 
     public MarkerDef DefaultMarkerSet
     {

@@ -9,15 +9,15 @@ public class GlobalMarkingTracker : GameComponent
 {
     public readonly List<ThingWithComps> ThingsToEvaluate = [];
     public Dictionary<ThingWithComps, string> AutomaticPawns = new();
+    public Dictionary<ThingWithComps, string> CustomPawns = new();
+    public Dictionary<ThingWithComps, int> MarkedPawns = new();
+    public Dictionary<ThingWithComps, string> OverridePawns = new();
     private List<ThingWithComps> automaticPawnsKeys = [];
     private List<string> automaticPawnsValues = [];
-    public Dictionary<ThingWithComps, string> CustomPawns = new();
     private List<ThingWithComps> customPawnsKeys = [];
     private List<string> customPawnsValues = [];
-    public Dictionary<ThingWithComps, int> MarkedPawns = new();
     private List<ThingWithComps> markedPawnsKeys = [];
     private List<int> markedPawnsValues = [];
-    public Dictionary<ThingWithComps, string> OverridePawns = new();
     private List<ThingWithComps> overridePawnsKeys = [];
     private List<string> overridePawnsValues = [];
 

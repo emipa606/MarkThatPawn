@@ -87,7 +87,7 @@ public class GeneMarkerRule : MarkerRule
         var geneImageRect = rect.RightPartPixels(rect.height).ContractedBy(1f);
         TooltipHandler.TipRegion(geneImageRect,
             string.Join("\n", geneDefs.Select(thingDef => thingDef.LabelCap).ToArray()));
-        GUI.DrawTexture(geneImageRect, geneDefs.First().Icon);
+        GUI.DrawTexture(geneImageRect, geneDefs[0].Icon);
         if (geneDefs.Count > 1)
         {
             GUI.DrawTexture(geneImageRect, MarkThatPawn.MultiIconOverlay.mainTexture);
@@ -171,7 +171,7 @@ public class GeneMarkerRule : MarkerRule
         }
 
         var allGenes = pawn.genes.GenesListForReading.Select(gene => gene.def);
-        return geneDefs.All(def => allGenes.Contains(def));
+        return geneDefs.All(allGenes.Contains);
     }
 
 
